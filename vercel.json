@@ -1,0 +1,34 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+
+  "//": "Aplicația nu este în rădăcina repo-ului, ci în smileboutique-site/. Fără această configurație Vercel nu detectează niciun framework în rădăcină, nu construiește nimic și returnează 404 pe toate rutele.",
+
+  "framework": null,
+  "installCommand": "npm --prefix smileboutique-site install",
+  "buildCommand": "npm --prefix smileboutique-site run build",
+  "outputDirectory": "smileboutique-site/dist",
+
+  "//rewrites": "SPA cu React Router: rutele sunt rezolvate în client, deci orice cale trebuie servită cu index.html. Vercel verifică întâi fișierele existente, așa că assets/ și media/ nu sunt afectate.",
+  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }],
+
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    },
+    {
+      "source": "/media/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+      ]
+    }
+  ]
+}
