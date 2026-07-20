@@ -1,0 +1,14 @@
+# dependențe
+node_modules/
+
+# build
+dist/
+*.local
+
+# sistem
+.DS_Store
+Thumbs.db
+
+# editor
+.vscode/
+.idea/

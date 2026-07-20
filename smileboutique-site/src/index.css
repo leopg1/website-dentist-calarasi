@@ -1,0 +1,133 @@
+@import '@fontsource-variable/manrope';
+@import '@fontsource/cormorant-garamond/600.css';
+@import '@fontsource/cormorant-garamond/500-italic.css';
+@import 'tailwindcss';
+
+@theme {
+  /* ── Paleta Smile Boutique ──────────────────────────────────────────────
+     Extrasă din materialele existente ale clinicii (bannere, uniforme, logo):
+     azure  = albastrul corporate din bannerele „SMILE BOUTIQUE" (#1B4F8C–#2E6DB4)
+     ember  = roșul accent din logo (sonda verticală, #D0202A), temperat pentru CTA
+     teal   = turcoazul graficelor educaționale „Știai că…" (#3FBFB0)
+     gold   = rating/recenzii
+     Antracitul #2B2F31 (peretele decorativ din cabinet) devine --color-ink. */
+  --color-azure-50: #f2f7fc;
+  --color-azure-100: #e2edf8;
+  --color-azure-200: #c3dbf0;
+  --color-azure-300: #93bfe3;
+  --color-azure-400: #5c9dd2;
+  --color-azure-500: #367fbe;
+  --color-azure-600: #2e6db4;
+  --color-azure-700: #245693;
+  --color-azure-800: #1f4878;
+  --color-azure-900: #1b3d63;
+  --color-azure-950: #12263f;
+
+  --color-ember-50: #fef3f2;
+  --color-ember-100: #fee2e0;
+  --color-ember-200: #fdc9c5;
+  --color-ember-300: #faa39d;
+  --color-ember-400: #f46f66;
+  --color-ember-500: #e8453a;
+  --color-ember-600: #d0202a;
+  --color-ember-700: #ae1a24;
+  --color-ember-800: #901925;
+  --color-ember-900: #781b24;
+
+  --color-teal-50: #f0fbfa;
+  --color-teal-100: #d8f4f1;
+  --color-teal-200: #b5e9e4;
+  --color-teal-300: #83d8d1;
+  --color-teal-400: #3fbfb0;
+  --color-teal-500: #26a498;
+  --color-teal-600: #1c847c;
+  --color-teal-700: #1a6a65;
+  --color-teal-800: #195553;
+  --color-teal-900: #184745;
+
+  --color-gold-400: #d4af6a;
+  --color-gold-500: #c9a050;
+
+  --color-cream: #f9fbfd;
+  --color-ink: #12263f;
+
+  --font-sans: 'Manrope Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Cormorant Garamond', ui-serif, Georgia, serif;
+
+  --shadow-soft: 0 4px 24px -6px rgb(18 38 63 / 0.1);
+  --shadow-lift: 0 12px 40px -12px rgb(18 38 63 / 0.18);
+
+  --animate-float: float 7s ease-in-out infinite;
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-12px);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  @apply bg-cream font-sans text-ink antialiased;
+}
+
+/* ===== Utilitare partajate — folosiți-le consecvent în toate paginile ===== */
+@utility container-site {
+  @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
+}
+
+@utility section-pad {
+  @apply py-16 md:py-24;
+}
+
+@utility eyebrow {
+  @apply inline-flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.18em] text-ember-600;
+}
+
+@utility h-display {
+  @apply font-display font-semibold leading-[1.08] tracking-[-0.01em] text-azure-950;
+}
+
+@utility card-surface {
+  @apply rounded-3xl border border-azure-100 bg-white shadow-soft;
+}
+
+@utility btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-full bg-ember-600 px-5 py-3 text-[14px] font-bold text-white sm:px-7 sm:py-3.5 sm:text-[15px] shadow-lift transition hover:bg-ember-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-700 active:scale-[0.98];
+}
+
+@utility btn-secondary {
+  @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-azure-200 bg-white px-5 py-3 text-[14px] font-bold text-azure-800 sm:px-7 sm:py-3.5 sm:text-[15px] transition hover:border-azure-400 hover:bg-azure-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-azure-500 active:scale-[0.98];
+}
+
+@utility btn-ghost-light {
+  @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-white/40 px-5 py-3 text-[14px] font-bold text-white sm:px-7 sm:py-3.5 sm:text-[15px] transition hover:border-white hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white active:scale-[0.98];
+}
+
+@utility nav-link {
+  @apply relative text-[15px] font-semibold text-azure-900/80 transition hover:text-ember-700;
+  &::after {
+    content: '';
+    @apply absolute inset-x-0 -bottom-0.5 h-0.5 origin-left scale-x-0 rounded-full bg-ember-500 transition-transform duration-300;
+  }
+  &:hover::after {
+    @apply scale-x-100;
+  }
+}
+
+/* Citat în serif italic — pentru vocile pacienților */
+@utility quote-serif {
+  @apply font-display text-[19px] font-medium italic leading-snug text-azure-900;
+}
+
+::selection {
+  background: var(--color-azure-200);
+}
